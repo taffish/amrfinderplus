@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/amrfinderplus:4.2.7-r1$@[docker/podman: --platform linux/amd64]>
+amrfinder ::*ARGV*::
