@@ -2,10 +2,10 @@ FROM ubuntu:24.04
 
 LABEL maintainer="taffish@163.com"
 
-ARG AMRFINDERPLUS_VERSION=4.2.7
-ARG AMRFINDERPLUS_RELEASE_TAG=amrfinder_v4.2.7
-ARG AMRFINDERPLUS_SHA256=68045a8bccdbe3c5dcdf941bebe2352ed419758a9914c41f48f0bbbd6fbade56
-ARG AMRFINDERPLUS_URL=https://github.com/ncbi/amr/releases/download/amrfinder_v4.2.7/amrfinder_binaries_v4.2.7.tar.gz
+ARG AMRFINDERPLUS_VERSION=4.2.22
+ARG AMRFINDERPLUS_RELEASE_TAG=amrfinder_v4.2.22
+ARG AMRFINDERPLUS_SHA256=2c82f48105f909b9a055eb013dceb6997a34865482fd30ba1d27fe0faebe81e5
+ARG AMRFINDERPLUS_URL=https://github.com/ncbi/amr/releases/download/amrfinder_v4.2.22/amrfinder_binaries_v4.2.22.tar.gz
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV LANG=C
@@ -25,6 +25,7 @@ RUN set -eux; \
       diffutils \
       gzip \
       hmmer \
+      libcurl4t64 \
       libstdc++6 \
       ncbi-blast+ \
       tar; \
@@ -54,6 +55,8 @@ RUN set -eux; \
       /opt/amrfinderplus/gff_check \
       /opt/amrfinderplus/mutate \
       /opt/amrfinderplus/stxtyper \
+      /opt/amrfinderplus/stx/fasta_check \
+      /opt/amrfinderplus/stx/fasta_extract \
       /opt/amrfinderplus/stx/stxtyper; \
     test "$(cat /opt/amrfinderplus/version.txt)" = "${AMRFINDERPLUS_VERSION}"
 
@@ -62,9 +65,11 @@ RUN set -eux; \
     amrfinder --help 2>&1 | grep -F "Identify AMR and virulence genes" >/dev/null; \
     { amrfinder_update --help 2>&1 || true; } | grep -F "amrfinder_update" >/dev/null; \
     { amrfinder_index --help 2>&1 || true; } | grep -F "amrfinder_index" >/dev/null; \
+    stxtyper --version 2>&1 | grep -Fx "1.0.45" >/dev/null; \
     blastn -version 2>&1 | grep -F "blastn:" >/dev/null; \
     blastp -version 2>&1 | grep -F "blastp:" >/dev/null; \
     blastx -version 2>&1 | grep -F "blastx:" >/dev/null; \
+    tblastn -version 2>&1 | grep -F "tblastn:" >/dev/null; \
     makeblastdb -version 2>&1 | grep -F "makeblastdb:" >/dev/null; \
     hmmsearch -h 2>&1 | grep -F "# HMMER" >/dev/null; \
     hmmpress -h 2>&1 | grep -F "# HMMER" >/dev/null
@@ -73,10 +78,13 @@ RUN set -eux; \
     tmp=/tmp/taf-amrfinderplus-stxtyper; \
     rm -rf "${tmp}"; \
     mkdir -p "${tmp}"; \
-    cd /opt/amrfinderplus/stx; \
-    stxtyper --debug --nucleotide_output "${tmp}/basic.nuc_out" -n test/basic.fa > "${tmp}/basic.tsv"; \
-    diff -q test/basic.expected "${tmp}/basic.tsv"; \
-    diff -q test/basic.nuc_out.expected "${tmp}/basic.nuc_out"; \
+    cp /opt/amrfinderplus/stx/test/basic.fa \
+       /opt/amrfinderplus/stx/test/basic.expected \
+       /opt/amrfinderplus/stx/test/basic.nuc_out.expected "${tmp}/"; \
+    cd "${tmp}"; \
+    stxtyper --debug --nucleotide_output "${tmp}/basic.nuc_out" -n "${tmp}/basic.fa" > "${tmp}/basic.tsv"; \
+    diff -q "${tmp}/basic.expected" "${tmp}/basic.tsv"; \
+    diff -q "${tmp}/basic.nuc_out.expected" "${tmp}/basic.nuc_out"; \
     rm -rf "${tmp}"
 
 RUN set -eux; \
