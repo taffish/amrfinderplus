@@ -8,6 +8,10 @@ AMRFinderPlus reports reference matches and annotations for sequence records.
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**AMRFinderPlus 4.2.22** runs as `amrfinder`. The image includes upstream companion programs and support files. The main database is separate and has its own version. The image also supplies the maintenance commands `amrfinder_update` for network downloads and `amrfinder_index` for local indexes. To select either command, give its name after the launcher.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
