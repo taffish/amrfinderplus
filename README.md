@@ -2,9 +2,14 @@
 
 AMRFinderPlus reports reference matches and annotations for sequence records.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus) is developed by the [NCBI Antimicrobial Resistance Gene Finder Plus (AMRFinderPlus) project](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `amrfinderplus` · `4.2.22-r1` · [Upstream](https://www.ncbi.nlm.nih.gov/pathogens/antimicrobial-resistance/AMRFinder/) · [TAFFISH Hub](https://taffish.github.io/en/apps/amrfinderplus/4.2.22-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `amrfinderplus` · `4.2.22-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/amrfinderplus/4.2.22-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/amrfinderplus) and [GHCR](https://github.com/taffish/amrfinderplus/pkgs/container/amrfinderplus).
 
 **[Installation](#installation) · [Data and Databases](#data-and-databases) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
